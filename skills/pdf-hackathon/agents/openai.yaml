@@ -1,0 +1,4 @@
+interface:
+  display_name: "pdf-해커톤"
+  short_description: "출처·유사 서비스 비교·차별점과 MVP·일정·WBS를 담은 해커톤 PDF 작성"
+  default_prompt: "$pdf-hackathon 주제와 팀 구성을 바탕으로 주제 개요, 출처가 있는 유사 서비스 비교와 차별점, MVP, 일정·WBS를 포함한 해커톤 기획서를 첨부 백서 스타일의 PDF로 만들어 줘."
