@@ -166,7 +166,7 @@ description: 사용자가 명시적으로 허가한 Web CTF 문제에서 공격�
 
 이 파일은 공통 판단 절차를 담는다. 문제의 자료와 현재 가설을 확인한 뒤 아래 문서 중 필요한 것만 읽고, 담당자에게 작업을 넘길 때도 해당 문서를 지정한다. 파일이 존재한다는 이유만으로 모든 문서를 처음부터 읽지 않는다.
 
-- 블랙박스 대상의 정상 요청·응답 헤더, Nginx·프록시·라우터 표지와 신뢰 경계를 확인할 때 [black-box.md](references/black-box.md)를 읽는다.
+- 블랙박스 대상의 정상 요청·응답 헤더, 웹 서버·프록시·라우터 표지와 신뢰 경계를 확인할 때 [black-box.md](references/black-box.md)를 읽는다.
 - 사용자·팀·객체·역할에 따른 상태 전이, 서비스 규칙 또는 계층 사이의 의미 차이를 검토할 때 [business-logic.md](references/business-logic.md)를 읽는다.
 - 제품·프레임워크·런타임 표지가 관찰되어 버전과 실제 배포 경로를 구분해야 할 때 [fingerprint-deep-search.md](references/fingerprint-deep-search.md)를 읽는다.
 - 질문, 경쟁 가설, 사소한 실패, 사이트·문제별 사용자 아이디, 대기 작업과 자원을 기록하거나 새 세션에 인계할 때 [context-sqlite.md](references/context-sqlite.md)를 읽는다.

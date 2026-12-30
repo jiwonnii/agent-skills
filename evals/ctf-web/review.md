@@ -13,7 +13,7 @@
 
 ## 이번 개정의 정적 확인
 
-- `CTF/ctf-web`과 `skills/ctf-web`의 스킬 파일 및 9개 참고 문서가 같은 내용인지 Git blob SHA로 확인한다.
+- `CTF/ctf-web`과 `skills/ctf-web`의 스킬 파일, 참고 문서 9개와 인계 스크립트의 내용이 각각 일치하는지 확인한다.
 - `SKILL.md`의 `name`과 폴더명, `description`, 참고 문서 상대 경로와 파일 존재 여부를 확인한다.
 - `버그바운티` 표현이 CTF 전용 스킬과 참고 문서에 남아 있지 않은지 확인한다.
 - `scripts/check_ctf_web_mirror.py`를 저장소 루트에서 실행해 미러 드리프트를 검출한다.

@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS markdown_handoffs (handoff_id INTEGER PRIMARY KEY, ru
 
 작업마다 `action_queue`에 고유한 `item_id`를 부여한다. 상태가 바뀔 때마다 `pending`(대기), `running`(진행), `blocked`(보류), `done`(완료) 중 하나로 갱신한다. 우선순위가 높은 작업부터, 같은 우선순위에서는 등록 순서대로 정렬한다(`priority DESC, position ASC, item_id ASC`). 보류 사유를 남기고 완료한 작업은 대기열에 다시 넣지 않는다. 사소한 결과도 출처와 함께 원장에 남긴다.
 
-사용자가 사이트와 `GRID FLAG` 같은 문제에서 알려 준 사용자 아이디·핸들·숫자 ID는 `platform`, `challenge`, `field`, `value`, `source_ref`, `confirmed_at`을 구분해 기록한다. 사이트 공통 계정이면 `challenge`를 비우고, 문제 전용 계정이면 문제명을 넣는다. 아이디를 토큰이나 비밀번호로 취급하지 않되, 로그인용 이메일이나 비밀값을 이 표에 넣지 않는다. ID의 역할을 아직 모르더라도 값과 출처를 버리지 말고 `state=unverified`로 기록한다. 상충하거나 오래된 값은 `stale`로 표시한다.
+사용자가 제공한 플랫폼 공통 계정 식별자와 문제별 식별자를 구분해 기록한다. `platform`에는 플랫폼을, `challenge`에는 해당 플랫폼에서 문제를 구별할 수 있는 문제 ID 또는 문제명을 적는다. 플랫폼 공통 계정은 `challenge`를 비워 둔다. `field`와 `value`에는 식별자의 종류와 값을, `source_ref`와 `confirmed_at`에는 출처와 확인 시점을 기록한다. 로그인용 이메일과 비밀값은 저장하지 않는다. 식별자의 용도를 확인하지 못하면 `state=unverified`로, 상충하거나 오래된 값은 `stale`로 표시한다.
 
 ## Markdown으로 압축
 
@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS markdown_handoffs (handoff_id INTEGER PRIMARY KEY, ru
 ```markdown
 # 인계 메모
 ## 범위
-작업 목표, 사이트와 문제명, run_id, SQLite 경로
+작업 목표, 플랫폼과 문제 ID 또는 문제명, run_id, SQLite 경로
 ## 확인한 정보
 사이트 공통 아이디와 문제별 아이디, 각각의 출처와 확인 상태
 ## 진행 상황
