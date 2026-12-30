@@ -21,20 +21,6 @@ description: 사용자가 명시적으로 허가한 Web CTF와 보안 실습 대
 
 브라우저 UI가 필요하면 전체 화면 전용 앱이나 전체 화면 모드를 사용하지 않는다. Chrome 등 사용 가능한 브라우저의 기존 창에서 새 탭을 열고, 문제 확인과 이후 브라우저 작업을 그 탭에서 진행한다.
 
-## 참고 문서 선택
-
-이 파일은 공통 판단 절차를 담는다. 문제의 자료와 현재 가설을 확인한 뒤 아래 문서 중 필요한 것만 읽고, 담당자에게 작업을 넘길 때도 해당 문서를 지정한다. 파일이 존재한다는 이유만으로 모든 문서를 처음부터 읽지 않는다.
-
-- 블랙박스 대상의 정상 요청·응답 헤더, Nginx·프록시·라우터 표지와 신뢰 경계를 확인할 때 [black-box.md](references/black-box.md)를 읽는다.
-- 사용자·팀·객체·역할에 따른 상태 전이, 서비스 규칙 또는 계층 사이의 의미 차이를 검토할 때 [business-logic.md](references/business-logic.md)를 읽는다.
-- 제품·프레임워크·런타임 표지가 관찰되어 버전과 실제 배포 경로를 구분해야 할 때 [fingerprint-deep-search.md](references/fingerprint-deep-search.md)를 읽는다.
-- 질문, 경쟁 가설, 사소한 실패를 포함한 증거와 자원을 기록하거나 새 세션에 인계할 때 [context-sqlite.md](references/context-sqlite.md)를 읽는다.
-- 서브에이전트의 역할·모델·예산·중단 조건을 정하거나 세션을 이어갈 때 [orchestration.md](references/orchestration.md)를 읽는다.
-- 문제에서 소스, HAR, 로그, 압축 파일 또는 바이너리를 제공했을 때 [offline-review.md](references/offline-review.md)를 읽는다.
-- 제공 소스와 컨테이너 설정으로 로컬 하네스나 실험실을 구성할 때 [white-box-container.md](references/white-box-container.md)를 읽는다.
-- 웹훅·콜백의 수신기가 판별 실험에 필요한 경우 [callback.md](references/callback.md)를 읽는다.
-- 대상과 연결된 고정 릴리스의 변경 사항이나 보안 패치를 비교할 때 [release-source.md](references/release-source.md)를 읽는다.
-
 ## 문제 풀이 중 에이전트 역할 나누기
 
 풀이 총괄은 매 실행을 새 범위와 관찰에서 시작한다. 처음에는 고정된 전문가 팀을 만들지 않는다. 정상 흐름과 정제한 요청·응답 헤더에서 구분 가능한 질문이 생기면 **팀 구성자** 서브에이전트를 그때 만든다. 팀 구성자는 현재 가설, 사용 가능한 도구, 시간·요청 예산을 보고 필요한 조사 담당자를 생성한다. 하위 에이전트 생성 기능이 없으면 작업 명세를 총괄에 반환하고 총괄이 순서대로 수행한다. 한 질문으로 충분하면 추가 담당자를 만들지 않는다.
