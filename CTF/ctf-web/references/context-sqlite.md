@@ -24,7 +24,7 @@ CREATE TABLE handoffs (run_id TEXT NOT NULL, handoff_id TEXT NOT NULL, created_a
 
 각 질문은 `Q / H1 / H2 / E / R / D / N` 형식으로 한 화면에 요약한다. Q는 구분할 질문, H는 경쟁 가설, E는 예측과 실제 관찰, R은 증거 ID, D는 결정, N은 다음 최소 확인이다. 결과가 사소해도 실험 레코드와 증거 위치를 남긴다. 반응이 없었다는 사실도 조건과 시간을 붙이면 증거가 된다.
 
-사용자가 사이트와 `GRID FLAG` 같은 문제에서 알려 준 사용자 아이디·핸들·숫자 ID는 `platform`, `challenge`, `field`, `value`, `source_ref`, `confirmed_at`을 구분해 기록한다. 사이트 공통 계정이면 `challenge`를 비우고, 문제 전용 계정이면 문제명을 넣는다. 아이디를 토큰이나 비밀번호로 취급하지 않되, 로그인용 이메일이나 비밀값을 이 표에 넣지 않는다. 상충하거나 오래된 값은 `state`를 `stale` 또는 `unverified`로 표시한다.
+사용자가 사이트와 `GRID FLAG` 같은 문제에서 알려 준 사용자 아이디·핸들·숫자 ID는 `platform`, `challenge`, `field`, `value`, `source_ref`, `confirmed_at`을 구분해 기록한다. 사이트 공통 계정이면 `challenge`를 비우고, 문제 전용 계정이면 문제명을 넣는다. 아이디를 토큰이나 비밀번호로 취급하지 않되, 로그인용 이메일이나 비밀값을 이 표에 넣지 않는다. ID의 역할을 아직 모르더라도 값과 출처를 버리지 말고 `state=unverified`로 기록한다. 상충하거나 오래된 값은 `stale`로 표시한다.
 
 대화 컨텍스트를 요약·압축하거나 새 채팅으로 넘기기 전에는 아직 남은 작업을 `action_queue`에 `pending`, `running`, `blocked`, `done` 중 하나로 갱신하고, 우선순위와 순서를 함께 저장한다. 인계에는 범위, 플래그 상태, 완료·보류 질문, 강한 가설과 반증 조건, 마지막으로 검증한 증거 ID, 계정 식별자와 출처, 대기 작업의 순서, 남은 요청·시간 예산, 열려 있는 자원 ID와 정리 책임자, SQLite 경로와 `run_id`를 포함한다. 요약이 짧아져도 사이트와 문제를 구분하는 아이디를 생략하지 않는다.
 
