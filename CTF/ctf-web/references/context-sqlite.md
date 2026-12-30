@@ -55,4 +55,4 @@ CREATE TABLE IF NOT EXISTS markdown_handoffs (handoff_id INTEGER PRIMARY KEY, ru
 
 도구는 명령 실행 후 Markdown 저장·재조회·파일 복원을 자동으로 처리한다. 초안 작성과 개별 원장 표 갱신은 기록 담당자가 수행한다. 채팅 전환을 감지하는 기능은 없다.
 
-저장소 루트에서 `python scripts/test_handoff.py -v`를 실행하면 임시 작업 폴더에서 별도 프로세스로 저장과 복원을 검증한다. 실제 작업 기록은 건드리지 않는다.
+저장소 루트에서 `python CTF/ctf-web/scripts/test_handoff.py -v`를 실행하면 임시 작업 폴더에서 별도 프로세스로 저장과 복원을 검증한다. 실제 작업 기록은 건드리지 않는다.

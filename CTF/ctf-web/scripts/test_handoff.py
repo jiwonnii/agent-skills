@@ -9,7 +9,8 @@ import tempfile
 import unittest
 
 
-SKILL = Path(__file__).resolve().parents[1] / "skills" / "ctf-web"
+ROOT = Path(__file__).resolve().parents[3]
+SKILL = ROOT / "skills" / "ctf-web"
 CLI = SKILL / "scripts" / "handoff.py"
 NOTE = "# 인계 메모\n\n## 확인한 정보\n가상 ID example-1\n\n## 작업 큐\n1. 문서 검토 (pending)\n"
 

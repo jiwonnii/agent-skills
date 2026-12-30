@@ -4,9 +4,15 @@
 from pathlib import Path
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-CANONICAL = ROOT / "CTF" / "ctf-web"
+CANONICAL = Path(__file__).resolve().parents[1]
+ROOT = CANONICAL.parents[1]
 MIRROR = ROOT / "skills" / "ctf-web"
+REPOSITORY_ONLY = {
+    "evals/cases.md",
+    "evals/review.md",
+    "scripts/check_ctf_web_mirror.py",
+    "scripts/test_handoff.py",
+}
 
 
 def collect(directory: Path) -> dict[str, bytes]:
@@ -22,6 +28,8 @@ def collect(directory: Path) -> dict[str, bytes]:
 def main() -> int:
     try:
         canonical = collect(CANONICAL)
+        for name in REPOSITORY_ONLY:
+            canonical.pop(name, None)
         mirror = collect(MIRROR)
     except FileNotFoundError as exc:
         print(f"Missing skill directory: {exc}", file=sys.stderr)

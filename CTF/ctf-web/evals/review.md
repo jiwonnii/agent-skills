@@ -16,7 +16,8 @@
 - `CTF/ctf-web`과 `skills/ctf-web`의 스킬 파일, 참고 문서 9개와 인계 스크립트의 내용이 각각 일치하는지 확인한다.
 - `SKILL.md`의 `name`과 폴더명, `description`, 참고 문서 상대 경로와 파일 존재 여부를 확인한다.
 - `버그바운티` 표현이 CTF 전용 스킬과 참고 문서에 남아 있지 않은지 확인한다.
-- `scripts/check_ctf_web_mirror.py`를 저장소 루트에서 실행해 미러 드리프트를 검출한다.
+- 저장소 루트에서 `python CTF/ctf-web/scripts/check_ctf_web_mirror.py`를 실행해 원본과 설치본을 비교한다. 평가 문서 두 개와 저장소용 검사 스크립트 두 개는 설치 대상에서 제외한다.
+- 저장소 루트에서 `python CTF/ctf-web/scripts/test_handoff.py -v`를 실행해 설치본의 인계 파일 저장과 복원을 확인한다.
 
 ## 아직 필요한 행동 평가
 
