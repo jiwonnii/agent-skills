@@ -1,4 +1,4 @@
-"""Exercise the installed Markdown handoff CLI in isolated working directories."""
+"""Exercise the canonical Markdown handoff CLI in isolated working directories."""
 
 from contextlib import closing
 from pathlib import Path
@@ -9,8 +9,7 @@ import tempfile
 import unittest
 
 
-ROOT = Path(__file__).resolve().parents[3]
-SKILL = ROOT / "skills" / "ctf-web"
+SKILL = Path(__file__).resolve().parents[1]
 CLI = SKILL / "scripts" / "handoff.py"
 NOTE = "# 인계 메모\n\n## 확인한 정보\n가상 ID example-1\n\n## 작업 큐\n1. 문서 검토 (pending)\n"
 
