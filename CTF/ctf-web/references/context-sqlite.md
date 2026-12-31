@@ -6,19 +6,25 @@
 
 `run`은 하나의 대상·팀·인스턴스·시간 범위다. `question`은 판별 가능한 한 질문이다. `hypothesis`는 경쟁 설명과 반증 조건이다. `experiment`는 기준 입력, 바꾸는 변수 하나, 예상 두 결과, 실제 결과, 중단 이유다. `evidence`는 환경·시간대·수집 방식·파일 별칭 또는 레코드 위치·해시·정제 여부·관찰을 담는다. `account_fact`는 사용자가 제공하거나 확인한 사이트·문제별 비밀 아닌 아이디, 출처, 확인 시점과 유효 상태다. `action_queue`는 다음 작업의 순서, 담당자와 진행 상태다. `resource`는 로컬 프로세스·포트·세션의 소유 작업과 종료 상태다.
 
-작업 폴더에 `.context/`를 만들고 새 원장 `.context/ledger.sqlite3`에 다음 스키마를 한 번 적용한다. 기존 원장은 초기화하지 않는다. 이전 인계 기록은 보존하며 저장 도구가 `markdown_handoffs`만 추가한다.
+모든 관찰을 질문 형태로 연결한다. `Q`: 무엇이 설명되지 않았는가, `H1/H2`: 경쟁 설명은 무엇인가, `X`: 한 변수와 두 예상 결과는 무엇인가, `E`: 정상·실패·무반응 중 실제로 무엇을 보았는가, `D`: 유지·기각·보류 중 무엇이며 다음 판별은 무엇인가. 읽기만 한 파일에도 질문과 출처 ID를 붙인다. 실험을 시작하기 전에 Q·H·X를 기록하고 각 시도 직후 E를 추가한다. 사소한 음성 결과도 삭제하지 않는다. 인계 요약에서는 질문·가설·증거 ID의 연결을 유지한다.
+
+작업 폴더에서 [ledger.py](../scripts/ledger.py)의 `init`을 실행해 `.context/ledger.sqlite3`에 다음 스키마를 만든다. 이미 있는 표나 기록은 초기화하지 않는다. [handoff.py](../scripts/handoff.py)는 `markdown_handoffs`에만 기록한다.
 
 ```sql
-CREATE TABLE runs (run_id TEXT PRIMARY KEY, scope_json TEXT NOT NULL, goal TEXT NOT NULL, state TEXT NOT NULL);
-CREATE TABLE questions (run_id TEXT NOT NULL, q_id TEXT NOT NULL, question TEXT NOT NULL, owner TEXT, state TEXT NOT NULL, next_check TEXT, PRIMARY KEY(run_id,q_id));
-CREATE TABLE hypotheses (run_id TEXT NOT NULL, h_id TEXT NOT NULL, q_id TEXT NOT NULL, claim TEXT NOT NULL, falsifier TEXT, state TEXT NOT NULL, PRIMARY KEY(run_id,h_id));
-CREATE TABLE evidence (run_id TEXT NOT NULL, e_id TEXT NOT NULL, environment TEXT NOT NULL, observed_at TEXT NOT NULL, source_locator TEXT NOT NULL, sha256 TEXT, redacted INTEGER NOT NULL, observation TEXT NOT NULL, PRIMARY KEY(run_id,e_id));
-CREATE TABLE experiments (run_id TEXT NOT NULL, x_id TEXT NOT NULL, q_id TEXT NOT NULL, input_summary TEXT NOT NULL, prediction TEXT NOT NULL, result TEXT, evidence_ids_json TEXT NOT NULL, stop_reason TEXT, PRIMARY KEY(run_id,x_id));
-CREATE TABLE account_facts (fact_id TEXT PRIMARY KEY, run_id TEXT NOT NULL, platform TEXT NOT NULL, challenge TEXT, field TEXT NOT NULL, value TEXT NOT NULL, source_ref TEXT NOT NULL, confirmed_at TEXT NOT NULL, state TEXT NOT NULL);
-CREATE TABLE action_queue (run_id TEXT NOT NULL, item_id TEXT NOT NULL, position INTEGER NOT NULL, priority INTEGER NOT NULL, q_id TEXT, action TEXT NOT NULL, owner TEXT, state TEXT NOT NULL, PRIMARY KEY(run_id,item_id));
-CREATE TABLE resources (run_id TEXT NOT NULL, r_id TEXT NOT NULL, owner_q_id TEXT, kind TEXT NOT NULL, locator TEXT NOT NULL, state TEXT NOT NULL, PRIMARY KEY(run_id,r_id));
+CREATE TABLE IF NOT EXISTS runs (run_id TEXT PRIMARY KEY, scope_json TEXT NOT NULL, goal TEXT NOT NULL, state TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS questions (run_id TEXT NOT NULL, q_id TEXT NOT NULL, question TEXT NOT NULL, owner TEXT, state TEXT NOT NULL, next_check TEXT, PRIMARY KEY(run_id,q_id));
+CREATE TABLE IF NOT EXISTS hypotheses (run_id TEXT NOT NULL, h_id TEXT NOT NULL, q_id TEXT NOT NULL, claim TEXT NOT NULL, falsifier TEXT, state TEXT NOT NULL, PRIMARY KEY(run_id,h_id));
+CREATE TABLE IF NOT EXISTS evidence (run_id TEXT NOT NULL, e_id TEXT NOT NULL, environment TEXT NOT NULL, observed_at TEXT NOT NULL, source_locator TEXT NOT NULL, sha256 TEXT, redacted INTEGER NOT NULL, observation TEXT NOT NULL, PRIMARY KEY(run_id,e_id));
+CREATE TABLE IF NOT EXISTS experiments (run_id TEXT NOT NULL, x_id TEXT NOT NULL, q_id TEXT NOT NULL, input_summary TEXT NOT NULL, prediction TEXT NOT NULL, result TEXT, evidence_ids_json TEXT NOT NULL, stop_reason TEXT, PRIMARY KEY(run_id,x_id));
+CREATE TABLE IF NOT EXISTS account_facts (fact_id TEXT PRIMARY KEY, run_id TEXT NOT NULL, platform TEXT NOT NULL, challenge TEXT, field TEXT NOT NULL, value TEXT NOT NULL, source_ref TEXT NOT NULL, confirmed_at TEXT NOT NULL, state TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS action_queue (run_id TEXT NOT NULL, item_id TEXT NOT NULL, position INTEGER NOT NULL, priority INTEGER NOT NULL, q_id TEXT, action TEXT NOT NULL, owner TEXT, state TEXT NOT NULL, PRIMARY KEY(run_id,item_id));
+CREATE TABLE IF NOT EXISTS resources (run_id TEXT NOT NULL, r_id TEXT NOT NULL, owner_q_id TEXT, kind TEXT NOT NULL, locator TEXT NOT NULL, state TEXT NOT NULL, PRIMARY KEY(run_id,r_id));
 CREATE TABLE IF NOT EXISTS markdown_handoffs (handoff_id INTEGER PRIMARY KEY, run_id TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, summary_md TEXT NOT NULL);
 ```
+
+`python "<ledger-script>" init`으로 시작한다. `runs`와 `questions`부터 비밀을 제거한 JSON 파일로 `python "<ledger-script>" add runs <json-file>`, `python "<ledger-script>" add questions <json-file>` 형태로 한 행씩 추가한다. `hypotheses`, `experiments`, `evidence`, `action_queue`, `resources`도 같은 방식이다. 기존 행을 덮어쓰지 않으며 증거 행은 검토 후 `redacted: 1`을 명시해야 한다. 상태가 바뀌면 `python "<ledger-script>" state resources <run_id> <r_id> closed`처럼 해당 실행의 행만 갱신한다. `python "<ledger-script>" summary <run_id>`에서 열린 자원과 대기 작업을 대조한다. CLI는 비밀을 자동 탐지·제거하지 않으므로 입력 JSON을 먼저 정제한다. 원본 로그나 인증값은 넣지 않는다.
+
+로컬 HTTP 비교에는 [local_probe.py](../scripts/local_probe.py)를 사용한다. 등록된 `run_id`와 `q_id`가 있어야 하며 각 시도를 `experiments`와 `evidence`에 별도 저장한다. 중간에 종료되어 결과가 없는 실험 행은 다음 인계에서 미완료 시도로 조사한다. 수동 실험과 원격 관찰은 총괄이 같은 Q/H/X/E/D 계약으로 추가한다.
 
 ## 작업 큐
 
@@ -37,7 +43,7 @@ CREATE TABLE IF NOT EXISTS markdown_handoffs (handoff_id INTEGER PRIMARY KEY, ru
 ## 확인한 정보
 사이트 공통 아이디와 문제별 아이디, 각각의 출처와 확인 상태
 ## 진행 상황
-완료 사항, 현재 결론과 미확정 사항, 관련 증거 ID와 출처
+완료 사항, 현재 결론과 미확정 사항, 질문·가설·실험·증거 ID의 연결과 출처
 ## 작업 큐
 우선순위와 순서, 작업 ID, 상태, 담당자, 다음 할 일 또는 보류 사유
 ## 남은 조건
